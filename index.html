@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation Dashboard</title>
+  <link rel="icon" type="image/jpeg" href="icone.jpg">
+
+    <style>
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #8b0000, #330000 70%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            position: relative;
+            text-align: center;
+        }
+
+        /* Blood drop animation background */
+        .blood-drops {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .drop {
+            position: absolute;
+            bottom: 100%;
+            width: 15px;
+            height: 15px;
+            background: #ff4d4d;
+            border-radius: 50%;
+            animation: fall 5s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0); opacity: 0.8; }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+
+        /* Hero section */
+        .hero {
+            z-index: 2;
+            max-width: 700px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            text-shadow: 0 0 20px rgba(255,0,0,0.8);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(255,0,0,0.7); }
+            50% { text-shadow: 0 0 40px rgba(255,0,0,1); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-top: 15px;
+            color: #ffdada;
+            line-height: 1.6;
+        }
+
+        /* Buttons */
+        .buttons {
+            margin-top: 40px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            background: linear-gradient(45deg, #ff4d4d, #b30000);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(255,0,0,0.5);
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #b30000, #ff4d4d);
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255,0,0,0.8);
+        }
+
+        /* Heartbeat Animation */
+        .heart {
+            position: absolute;
+            top: 50px;
+            width: 100px;
+            height: 90px;
+            background: transparent;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 52px;
+            height: 80px;
+            border-radius: 50px 50px 0 0;
+            background: #ff4d4d;
+        }
+
+        .heart::before {
+            left: 50px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .heart {
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1) translateX(-50%); }
+            50% { transform: scale(1.1) translateX(-50%); }
+        }
+
+        /* Footer */
+        footer {
+            position: absolute;
+            bottom: 20px;
+            text-align: center;
+            color: #fff;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .btn { padding: 12px 22px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Blood Drops -->
+   
+
+    <!-- Heart Animation -->
+    <div class="heart"></div>
+
+    <!-- Main Hero Section -->
+    <div class="hero">
+        <h1>Give Blood, Save Lives</h1>
+        <p>Every drop counts. Your one donation can bring hope, healing, and happiness to someone in need.  
+        Join our mission to spread life and compassion.</p>
+
+        <div class="buttons">
+            <a href="login.jsp" class="btn">🩸 LOGIN</a>
+            <a href="register.jsp" class="btn">👥 NEW USER</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Blood Donation System | Made with ❤️ for Humanity
+    </footer>
+</body>
+</html>
